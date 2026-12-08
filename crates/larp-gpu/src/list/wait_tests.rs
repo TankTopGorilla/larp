@@ -15,7 +15,7 @@ use super::{
 };
 use crate::host::wait_test_support::{QueueGate, adapter_name, queue_state};
 use crate::host::{Host, host, late};
-use crate::queue::{Plane, Releaser, TEST_LOCK as QUEUE_TESTS, release_held, release_held_at_present};
+use crate::queue::{Plane, Releaser, TEST_LOCK as QUEUE_TESTS, release_held, release_held_at_present_with};
 use crate::queues::{COMPUTE, GRAPHICS, for_kind};
 
 const DIRECT: u32 = D3D12_COMMAND_LIST_TYPE_DIRECT.0 as u32;
@@ -423,7 +423,7 @@ fn present_x_late_pass_runs_ready_producer_first() {
     queue_signal(&producer, &ready, 1);
     assert_eq!(completed(&ready), 0);
 
-    release_held_at_present(consumer.0, true, || crate::fence::set(gate.0, 1));
+    release_held_at_present_with(consumer.0, true, || crate::fence::set(gate.0, 1));
 
     // Normally both signals complete inline. If a hardware test left
     // flights to settle, wait for their deferred signals before reading.
