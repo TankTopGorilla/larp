@@ -1,7 +1,7 @@
 @echo off
+setlocal
 set "LARP_PAUSE=pause"
 if defined LARP_NOPAUSE set "LARP_PAUSE=rem"
-setlocal
 title Larp - Optional: exclude the pipeline cache from Windows Defender (Run as Administrator)
 set "LARP_ROOT=%~dp0"
 if "%LARP_ROOT:~-1%"=="\" set "LARP_ROOT=%LARP_ROOT:~0,-1%"
@@ -67,3 +67,4 @@ if not "%RC%"=="0" (
 echo Done: %LARP_DEFENDER_OP% exclusion applied.
 echo.
 %LARP_PAUSE%
+exit /b 0

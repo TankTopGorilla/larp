@@ -1,4 +1,5 @@
 @echo off
+setlocal
 set "LARP_PAUSE=pause"
 if defined LARP_NOPAUSE set "LARP_PAUSE=rem"
 rem Thin wrapper: all logic lives in _larp-launch.bat (copy it next to this file).

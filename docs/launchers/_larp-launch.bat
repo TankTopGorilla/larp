@@ -143,7 +143,7 @@ echo Please re-run 1-Select-Game-Folder.bat and pick the correct folder.
 exit /b 11
 :fail12
 echo ERROR: bin\larp.exe not found next to this launcher:
-echo   %LARP_ROOT%\bin\larp.exe
+echo   "%LARP_ROOT%\bin\larp.exe"
 echo Copy ALL the .bat files into the root of the Larp folder, next to bin\.
 %LARP_PAUSE%
 exit /b 12
